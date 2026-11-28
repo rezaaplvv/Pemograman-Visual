@@ -10,14 +10,17 @@
 
 | Modul | Topik Pembahasan | Status | Tautan Dokumentasi |
 | :---: | :--- | :---: | :---: |
-| **Pertemuan 01** | Orientasi & Fundamental Pemrograman Visual | Selesai | [Buka Dokumentasi](./Pertemuan1-OrientasiPemogramanVisual/readme.md) |
-| **Pertemuan 02** | Komponen Visual Windows Forms, Event Handling, dan Properti | Selesai | [Buka Dokumentasi](./Pertemuan2-KomponenVisual/readme.md) |
-| **Pertemuan 03** | Operator, Struktur Pengendalian, dan Validasi Input | Selesai | [Buka Dokumentasi](./Pertemuan3-OperatorDanStrukturPengendalian/readme.md) |
-| **Pertemuan 04** | Struktur Perulangan (Looping) dan Iterasi Koleksi Data | Selesai | [Buka Dokumentasi](./Pertemuan4-Perulangan/readme.md) |
-| **Pertemuan 05** | Modul, Prosedur, Fungsi, Array, dan Koleksi Data | Selesai | [Buka Dokumentasi](./Pertemuan5-Array/readme.md) |
-| **Pertemuan 06** | Koneksi Database PostgreSQL (Supabase) Menggunakan Npgsql | Selesai | [Buka Dokumentasi](./Pertemuan6-KoneksiDatabase/readme.md) |
-| **Pertemuan 07** | Validasi Input, Error Handling, dan Naming Convention | Selesai | [Buka Dokumentasi](./Pertemuan7-ValidasiInput/readme.md) |
-| **Pertemuan 08** | DataGridView, Pemetaan Array, dan Binding Koleksi Data | Selesai | [Buka Dokumentasi](./Pertemuan8-DataGridViewArrayKoleksiData/readme.md) |
+| **Pertemuan 01** | Orientasi & Fundamental Pemrograman Visual | Selesai | [Buka Dokumentasi](./Pertemuan01-OrientasiPemogramanVisual/readme.md) |
+| **Pertemuan 02** | Komponen Visual Windows Forms, Event Handling, dan Properti | Selesai | [Buka Dokumentasi](./Pertemuan02-KomponenVisual/readme.md) |
+| **Pertemuan 03** | Operator, Struktur Pengendalian, dan Validasi Input | Selesai | [Buka Dokumentasi](./Pertemuan03-OperatorDanStrukturPengendalian/readme.md) |
+| **Pertemuan 04** | Struktur Perulangan (Looping) dan Iterasi Koleksi Data | Selesai | [Buka Dokumentasi](./Pertemuan04-Perulangan/readme.md) |
+| **Pertemuan 05** | Modul, Prosedur, Fungsi, Array, dan Koleksi Data | Selesai | [Buka Dokumentasi](./Pertemuan05-Array/readme.md) |
+| **Pertemuan 06** | Koneksi Database PostgreSQL (Supabase) Menggunakan Npgsql | Selesai | [Buka Dokumentasi](./Pertemuan06-KoneksiDatabase/readme.md) |
+| **Pertemuan 07** | Validasi Input, Error Handling, dan Naming Convention | Selesai | [Buka Dokumentasi](./Pertemuan07-ValidasiInput/readme.md) |
+| **Pertemuan 08** | DataGridView, Pemetaan Array, dan Binding Koleksi Data | Selesai | [Buka Dokumentasi](./Pertemuan08-DataGridViewArrayKoleksiData/readme.md) |
+| **Pertemuan 11** | Integrasi Windows API (Win32 P/Invoke) dan Hotkey Sistem | Selesai | [Buka Dokumentasi](./Pertemuan11-WindowsAPI/readme.md) |
+| **Pertemuan 12** | MenuStrip, ToolStrip, StatusStrip, dan Multiple Document Interface (MDI) | Selesai | [Buka Dokumentasi](./Pertemuan12-MenuMDI/readme.md) |
+| **Pertemuan 13** | Packaging Proyek Akhir WinForms, REST API Supabase, dan Row Level Security | Selesai | [Buka Dokumentasi](./Pertemuan13-PackagingProyek/readme.md) |
 
 ---
 
@@ -186,3 +189,47 @@
 | `bs.RemoveFilter()` | `Filtering` | Menghapus filter dan menampilkan kembali seluruh baris data. |
 | `dgv.Columns("Col").DefaultCellStyle.Format = "N2"` | `Formatting` | Memformat angka desimal dengan 2 digit di belakang koma (misal: IPK `3.80`). |
 | `dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill` | `Layout` | Menyesuaikan lebar kolom otomatis agar mengisi penuh lebar area grid. |
+
+---
+
+### 11. Windows API (Win32 P/Invoke)
+
+| Perintah / Sintaks | Kategori | Penjelasan Singkat |
+| :--- | :---: | :--- |
+| `GetTickCount64()` | `kernel32.dll` | Mengambil milidetik uptime sistem Windows untuk perhitungan waktu presisi tinggi bebas drift. |
+| `SetWindowPos(handle, HWND_TOPMOST, ...)` | `user32.dll` | Menetapkan posisi z-order jendela agar selalu melayang di atas aplikasi lain (*Always on Top*). |
+| `RegisterHotKey(handle, id, modifier, vk)` | `user32.dll` | Mendaftarkan shortcut global tingkat OS yang dapat dicegat meski form tidak fokus. |
+| `UnregisterHotKey(handle, id)` | `user32.dll` | Melepaskan pendaftaran shortcut global dari sistem operasi saat form ditutup. |
+| `Protected Overrides Sub WndProc(ByRef m)`| `Window Message` | Mencegat dan memproses pesan sistem operasi seperti `WM_HOTKEY` (`&H312`). |
+| `MessageBeep(MB_ICONINFORMATION)` | `user32.dll` | Memainkan nada audio notifikasi standar bawaan Windows. |
+
+---
+
+### 12. Menu, Toolbar, StatusStrip & MDI (Multiple Document Interface)
+
+| Perintah / Sintaks | Kategori | Penjelasan Singkat |
+| :--- | :---: | :--- |
+| `Me.IsMdiContainer = True` | `MDI Parent` | Mengubah form utama menjadi kontainer induk untuk menampung form-form anak. |
+| `childForm.MdiParent = Me` | `MDI Child` | Menetapkan form anak agar berada dan beroperasi di dalam form induk MDI. |
+| `Me.MdiChildren` | `MDI Management`| Mengambil daftar seluruh form anak yang sedang aktif terbuka di memori. |
+| `msUtama.MdiWindowListItem = tsmiJendela` | `MenuStrip` | Mengaitkan menu jendela agar secara dinamis menampilkan daftar form anak yang terbuka. |
+| `Me.LayoutMdi(MdiLayout.Cascade)` | `MDI Layout` | Menata posisi form-form anak secara bertingkat diagonal (*Cascade*). |
+| `Me.LayoutMdi(MdiLayout.TileHorizontal)` | `MDI Layout` | Membagi ruang form induk secara ubin horizontal sama rata. |
+| `Me.LayoutMdi(MdiLayout.TileVertical)` | `MDI Layout` | Membagi ruang form induk secara ubin vertikal berdampingan. |
+| `tsslStatus.Spring = True` | `StatusStrip` | Membuat label status mengisi sisa ruang kosong pada bilah status bawah secara elastis. |
+
+---
+
+### 13. Packaging Proyek, REST API Supabase & Row Level Security (RLS)
+
+| Perintah / Sintaks | Kategori | Penjelasan Singkat |
+| :--- | :---: | :--- |
+| `alter table ... enable row level security;` | `PostgreSQL RLS` | Mengaktifkan perlindungan Row Level Security agar akses disaring per-baris di server. |
+| `create policy ... using (auth.uid() = pemilik_id)` | `RLS Policy` | Aturan filter data agar user hanya bisa membaca (*SELECT*) baris miliknya sendiri. |
+| `with check (auth.uid() = pemilik_id)` | `RLS Policy` | Aturan validasi agar user tidak bisa mengubah (*UPDATE*) kepemilikan baris ke akun lain. |
+| `SupabaseApi.LoginAsync(email, pwd)` | `REST Auth` | Menukar kredensial akun dengan access token (JWT) via endpoint `/auth/v1/token`. |
+| `request.Headers.Authorization = Bearer` | `HTTP Header` | Menyertakan access token ke setiap request REST API untuk otorisasi RLS Supabase. |
+| `<AssemblyName>DaftarTugas</AssemblyName>` | `Metadata .vbproj`| Menetapkan nama berkas `.exe` hasil kompilasi rilis. |
+| `<ApplicationIcon>app.ico</ApplicationIcon>` | `Metadata .vbproj`| Menetapkan berkas ikon resmi yang tertanam pada file executable. |
+| `<Version>1.0.0</Version>` | `Metadata .vbproj`| Menetapkan nomor versi produk aplikasi untuk rilis deployment. |
+| `dotnet publish -c Release -r win-x64 --self-contained` | `CLI Publish` | Menerbitkan paket aplikasi mandiri tanpa mewajibkan klien menginstal .NET Runtime. |
